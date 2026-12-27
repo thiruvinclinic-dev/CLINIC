@@ -125,11 +125,11 @@
           linear-gradient(160deg, #041614 0%, #042f2e 42%, #0b1c24 100%);
         color: #fff; overflow: hidden;
       }
-      #hero-3d-container, #treatments-3d {
+      #hero-3d-container {
         position: absolute; inset: 0; width: 100%; height: 100%;
         cursor: grab; z-index: 0;
       }
-      #hero-3d-container:active, #treatments-3d:active { cursor: grabbing; }
+      #hero-3d-container:active { cursor: grabbing; }
       .hero-fallback {
         display: none; position: absolute; inset: 0; z-index: 0;
         background:
@@ -166,9 +166,16 @@
       }
       .chip.active { background: rgba(45,212,191,0.22); border-color: var(--teal-400); }
       .float-card {
-        pointer-events: none; border-radius: 24px; padding: 20px;
-        background: rgba(4, 47, 46, 0.55); border: 1px solid rgba(45,212,191,0.28);
+        border-radius: 24px; padding: 20px;
+        background: rgba(255, 255, 255, 0.94); color: #0f172a;
+        border: 1px solid rgba(255,255,255,0.85);
         backdrop-filter: blur(16px);
+      }
+      .hero-tx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+      .hero-tx-list li {
+        display: flex; align-items: center; gap: 8px;
+        padding: 8px 10px; border-radius: 12px; background: #f0fdfa;
+        font-weight: 700; font-size: 0.92rem; color: #115e59;
       }
 
       .section { padding: 88px 0; }
@@ -195,33 +202,40 @@
       }
       .tilt-card:hover .specular { opacity: 1; }
       .card-icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 12px; }
-      .about-grid, .contact-layout, .explorer-layout { display: grid; gap: 28px; }
-      .about-grid { grid-template-columns: 0.9fr 1.1fr; align-items: center; }
-      .contact-layout { grid-template-columns: 1fr 1fr; }
-      .explorer-layout { grid-template-columns: 1fr 1.15fr; align-items: stretch; }
+      .about-grid { display: grid; gap: 28px; grid-template-columns: 0.9fr 1.1fr; align-items: center; }
+      .contact-layout { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; }
       .credential {
         border-radius: 28px; padding: 32px; color: #fff;
         background: linear-gradient(160deg, #0f766e, #042f2e 70%);
         box-shadow: var(--shadow); position: relative; overflow: hidden;
       }
-      .explorer-stage {
-        position: relative; min-height: 420px; border-radius: 28px; overflow: hidden;
-        background: radial-gradient(circle at 50% 40%, #115e59, #041614 72%);
-        border: 1px solid rgba(45,212,191,0.22);
+      .treatments-grid { margin-top: 28px; }
+      .map-frame {
+        min-height: 380px; border-radius: 24px; overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.12);
+        display: flex; flex-direction: column;
+        background: rgba(4, 22, 20, 0.82);
       }
-      #treatments-3d { position: absolute; }
-      .explorer-caption {
-        position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2;
-        padding: 16px; border-radius: 18px; background: rgba(4,47,46,0.72);
-        border: 1px solid rgba(94,234,212,0.25); color: #fff;
+      .map-frame iframe { width: 100%; flex: 1; min-height: 340px; border: 0; display: block; }
+      .map-link-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        padding: 14px 18px; text-decoration: none;
+        background: rgba(4, 47, 46, 0.92);
+        border-top: 1px solid rgba(94, 234, 212, 0.22);
+        font-size: 0.9rem; font-weight: 700; color: #e2e8f0;
+        transition: background 0.2s ease;
       }
-      .map-frame { min-height: 380px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
-      .map-frame iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+      .map-link-bar:hover { background: rgba(15, 118, 110, 0.65); }
+      .map-inline-link {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+        color: #5eead4; font-weight: 800; font-size: 0.92rem; text-decoration: none;
+      }
+      .map-inline-link:hover { text-decoration: underline; }
       .contact { background: #0b1c24; color: #fff; }
       .info-row { display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px; }
       .faq details { background: #fff; border-radius: 16px; padding: 14px 18px; margin-top: 10px; border: 1px solid rgba(13,148,136,0.14); }
       .faq summary { cursor: pointer; font-weight: 800; }
-      .site-footer { background: #041614; color: #94a3b8; padding: 28px 0; }
+      .site-footer { background: #041614; color: #94a3b8; padding: 28px 0 92px; }
       .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
       .fab {
         position: fixed; right: 20px; bottom: 20px; z-index: 40;
@@ -233,6 +247,7 @@
       }
       .fab .call { background: linear-gradient(135deg, var(--teal-400), #34d399); }
       .fab .wa { background: #25d366; color: #052e16; }
+      .fab .map { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #042f2e; }
 
       .drawer-backdrop {
         position: fixed; inset: 0; background: rgba(4, 22, 20, 0.62); z-index: 80;
@@ -263,7 +278,7 @@
       @keyframes ecgDraw { 0% { stroke-dashoffset: 420; } 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -420; } }
 
       @media (max-width: 980px) {
-        .hero-inner, .about-grid, .contact-layout, .explorer-layout, .cards-grid { grid-template-columns: 1fr; }
+        .hero-inner, .about-grid, .contact-layout, .cards-grid { grid-template-columns: 1fr; }
         .treatments-grid { grid-template-columns: 1fr 1fr; }
         .nav-list, .header-cta { display: none; }
         .nav-toggle { display: block; }
@@ -351,6 +366,7 @@
               <button type="button" class="btn btn-primary" onclick="openBookingDrawer()" data-i18n="ctaBookLong">அப்பாயின்மெண்டு / தொடர்புக்கு</button>
               <a href="tel:9688022187" class="btn btn-outline" data-i18n="ctaCall">இப்போது அழைக்கவும்</a>
               <a href="https://wa.me/919688022187" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="ctaWa">WhatsApp</a>
+              <a href="https://share.google/PdFjouH98UqoFecvt" class="btn btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="ctaMap">📍 Google Maps</a>
             </div>
             <div class="hero-controls" id="hero-3d-controls">
               <button type="button" class="chip active" data-cam="overview" data-i18n="camOverview">Overview</button>
@@ -361,18 +377,12 @@
             <p class="en" style="opacity:.7;font-size:.8rem;margin-top:10px" data-i18n="dragHint">Drag to orbit • scroll/pinch to zoom • double-click to reset</p>
           </div>
           <div>
-            <article class="tilt-card float-card">
+            <article class="tilt-card float-card specialist-card">
               <span class="specular"></span>
               <div class="card-icon" style="background:rgba(45,212,191,.18)">🩺</div>
               <p class="eyebrow">Specialist Care</p>
               <h2 style="margin:6px 0" data-i18n="heroCard1">உள்ளுறுப்பு நோய் சிறப்பு மருத்துவம்</h2>
-              <p data-i18n="heroCard1p">சர்க்கரை நோய், ரத்த அழுத்தம், இதய நோய் மற்றும் நரம்பியல் நோய்களுக்கான துல்லியமான சிகிச்சை.</p>
-            </article>
-            <article class="tilt-card float-card" style="margin-top:16px">
-              <span class="specular"></span>
-              <p class="eyebrow">In-House Facilities</p>
-              <h3 style="margin:6px 0" data-i18n="heroCard2">ஈசிஜி (ECG) &amp; மருந்தகம்</h3>
-              <p data-i18n="heroCard2p">உடனடி இதய பரிசோதனை மற்றும் தரமான மருந்துகள்.</p>
+              <ul class="hero-tx-list" id="hero-treatment-names"></ul>
             </article>
           </div>
         </div>
@@ -429,19 +439,8 @@
         <div class="container">
           <p class="eyebrow">Internal Medicine Specialties</p>
           <h2 id="treatments-title" class="section-title" data-i18n="treatTitle">மருத்துவ சிகிச்சைகள்</h2>
-          <p class="section-lead" data-i18n="treatLead">3D முனையை அல்லது பட்டியலைத் தேர்ந்தெடுத்தால், அதே சிகிச்சையின் சுருக்கம் தமிழ்/ஆங்கிலத்தில் தோன்றும்.</p>
-          <div class="explorer-layout" style="margin-top:28px">
-            <div class="explorer-stage">
-              <div id="treatments-3d"></div>
-              <div class="explorer-caption">
-                <p class="eyebrow" id="tx-kicker">Diabetes</p>
-                <h3 id="tx-title" style="margin:6px 0">சர்க்கரை நோய்</h3>
-                <p id="tx-summary" style="margin:0;color:#d1fae5;line-height:1.6"></p>
-                <button type="button" class="btn btn-primary" style="margin-top:12px;padding:10px 14px" onclick="openBookingDrawer()" data-i18n="ctaBook">அப்பாயின்மெண்டு</button>
-              </div>
-            </div>
-            <ul class="treatments-grid" aria-label="மருத்துவ சிகிச்சைகள் பட்டியல்" id="treatment-list"></ul>
-          </div>
+          <p class="section-lead" data-i18n="treatLead">சிகிச்சை விவரங்களை அறிய அல்லது அப்பாயின்மெண்டு பெற கீழே உள்ள பிரிவுகளைத் தேர்ந்தெடுக்கவும்.</p>
+          <ul class="treatments-grid" aria-label="மருத்துவ சிகிச்சைகள் பட்டியல்" id="treatment-list"></ul>
         </div>
       </section>
 
@@ -473,6 +472,13 @@
               <div>
                 <strong data-i18n="addrLabel">முகவரி</strong>
                 <p data-i18n="addrBody">கமுதி பேருந்து நிலையம் அருகில், கமுதி - 623603.</p>
+                <a
+                  href="https://share.google/PdFjouH98UqoFecvt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-inline-link"
+                  data-i18n="openMap"
+                >Google Maps-ல் பார்க்க →</a>
               </div>
             </div>
             <div class="info-row">
@@ -496,15 +502,26 @@
             <div class="hero-actions">
               <a href="tel:9688022187" class="btn btn-primary" data-i18n="ctaCall">இப்போது அழைக்கவும்</a>
               <button type="button" class="btn btn-outline" onclick="openBookingDrawer()" data-i18n="onlineBook">ஆன்லைன் முன்பதிவு</button>
+              <a href="https://share.google/PdFjouH98UqoFecvt" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="ctaDirections">📍 வழிசெலுத்தல் (Maps)</a>
             </div>
           </div>
           <div class="map-frame">
             <iframe
               title="திருவில்வா கிளினிக் - கமுதி வரைபடம்"
-              src="https://maps.google.com/maps?q=Kamuthi%20Bus%20Stand%20623603&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.086953012022!2d78.3676246!3d9.413770699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b01150024963799%3A0x94096fcfd542eed!2sThiruvilva%20Clinic!5e0!3m2!1sen!2sin!4v1798386124958!5m2!1sen!2sin"
+              allowfullscreen=""
               loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
+              referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
+            <a
+              href="https://share.google/PdFjouH98UqoFecvt"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-link-bar"
+            >
+              <span>📍 <span data-i18n="mapBarLabel">திருவில்வா கிளினிக் • கமுதி</span></span>
+              <span class="en" style="color:#5eead4;font-weight:800" data-i18n="openMap">Google Maps-ல் பார்க்க →</span>
+            </a>
           </div>
         </div>
       </section>
@@ -512,12 +529,16 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> திருவில்வா கிளினிக். <span class="en">All Rights Reserved.</span></p>
+        <p>
+          © <span id="year"></span> திருவில்வா கிளினிக். <span class="en">All Rights Reserved.</span> •
+          <a href="https://share.google/PdFjouH98UqoFecvt" target="_blank" rel="noopener noreferrer" style="color:#5eead4;text-decoration:none;font-weight:700" data-i18n="ctaMap">📍 Google Maps</a>
+        </p>
         <p>டாக்டர். எம். ரமேஷ் அரவிந்த், <span class="en">MBBS., MD (Internal Medicine)</span> • கமுதி</p>
       </div>
     </footer>
 
     <div class="fab">
+      <a class="map" href="https://share.google/PdFjouH98UqoFecvt" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" title="Google Maps">📍</a>
       <a class="wa" href="https://wa.me/919688022187" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
       <a class="call" href="tel:9688022187" aria-label="Call 9688022187">☎</a>
     </div>
@@ -571,6 +592,10 @@
           ctaBookLong: "அப்பாயின்மெண்டு / தொடர்புக்கு",
           ctaCall: "இப்போது அழைக்கவும்",
           ctaWa: "WhatsApp முன்பதிவு",
+          ctaMap: "📍 Google Maps",
+          ctaDirections: "📍 வழிசெலுத்தல் (Maps)",
+          openMap: "Google Maps-ல் பார்க்க →",
+          mapBarLabel: "திருவில்வா கிளினிக் • கமுதி",
           hoursDefault: "கமுதி • மாலை 5:00 - 9:00 வரை",
           heroSub: "கமுதி மற்றும் சுற்றியுள்ள கிராமங்களுக்கான நம்பிக்கையான, உயர்தர உள்ளுறுப்பு நோய் மருத்துவ மையம்.",
           camOverview: "முழு காட்சி",
@@ -594,7 +619,7 @@
           pharmTitle: "மருந்தகம் (Pharmacy)",
           pharmBody: "சிகிச்சைக்கு தேவையான முக்கிய மருந்துகள் உடனடியாக கிடைக்கும் மருந்தகம்.",
           treatTitle: "மருத்துவ சிகிச்சைகள்",
-          treatLead: "3D முனையை அல்லது பட்டியலைத் தேர்ந்தெடுத்தால், அதே சிகிச்சையின் சுருக்கம் தமிழ்/ஆங்கிலத்தில் தோன்றும்.",
+          treatLead: "சிகிச்சை விவரங்களை அறிய அல்லது அப்பாயின்மெண்டு பெற கீழே உள்ள பிரிவுகளைத் தேர்ந்தெடுக்கவும்.",
           faqTitle: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
           faq1q: "கிளினிக் நேரம் என்ன?",
           faq1a: "மாலை 5 மணி முதல் 9 மணி வரை. ஞாயிறு விடுமுறை.",
@@ -636,6 +661,10 @@
           ctaBookLong: "Book / Contact",
           ctaCall: "Call now",
           ctaWa: "WhatsApp booking",
+          ctaMap: "📍 Google Maps",
+          ctaDirections: "📍 Google Maps Directions",
+          openMap: "Open in Google Maps →",
+          mapBarLabel: "Thiruvilvaa Clinic • Kamuthi",
           hoursDefault: "Kamuthi • 5:00 PM – 9:00 PM",
           heroSub: "A trusted internal medicine centre for Kamuthi and neighbouring villages.",
           camOverview: "Overview",
@@ -659,7 +688,7 @@
           pharmTitle: "Pharmacy",
           pharmBody: "Essential medicines available immediately after consultation.",
           treatTitle: "Medical treatments",
-          treatLead: "Select a 3D node or a treatment card to see a concise Tamil/English clinical summary.",
+          treatLead: "Select a treatment box below to view details or book an appointment.",
           faqTitle: "Frequently asked questions",
           faq1q: "What are the clinic hours?",
           faq1a: "5 PM to 9 PM. Closed on Sunday.",
@@ -745,6 +774,12 @@
         const list = document.getElementById("treatment-list");
         const current = document.querySelector(".treatment-item.is-active");
         const currentId = current ? current.dataset.id : "diabetes";
+        const heroList = document.getElementById("hero-treatment-names");
+        if (heroList) {
+          heroList.innerHTML = TREATMENTS.map((tx) =>
+            `<li>${tx.icon} ${window.__lang === "en" ? tx.en : tx.ta + " (" + tx.en + ")"}</li>`
+          ).join("");
+        }
         list.innerHTML = TREATMENTS.map((tx) => `
           <li class="treatment-item tilt-card reveal active ${tx.id === currentId ? "is-active" : ""}" data-id="${tx.id}">
             <span class="specular"></span>
@@ -752,7 +787,7 @@
             <h3>${window.__lang === "en" ? tx.en : tx.ta}</h3>
             <p class="en" style="color:var(--teal-700);font-weight:800;margin:4px 0">${tx.en}</p>
             <p>${window.__lang === "en" ? tx.sumEn : tx.sumTa}</p>
-            <span class="en" style="color:var(--teal-700);font-weight:800">${window.__lang === "en" ? "Select in 3D →" : "3D இல் தேர்ந்தெடு →"}</span>
+            <span class="en" style="color:var(--teal-700);font-weight:800">${window.__lang === "en" ? "Book appointment →" : "முன்பதிவு செய்ய →"}</span>
           </li>`).join("");
         bindTilt(list.querySelectorAll(".tilt-card"));
         list.querySelectorAll(".treatment-item").forEach((item) => {
@@ -766,12 +801,9 @@
         document.querySelectorAll(".treatment-item").forEach((el) => {
           el.classList.toggle("is-active", el.dataset.id === tx.id);
         });
-        document.getElementById("tx-kicker").textContent = tx.en;
-        document.getElementById("tx-title").textContent = window.__lang === "en" ? tx.en : tx.ta;
-        document.getElementById("tx-summary").textContent = window.__lang === "en" ? tx.sumEn : tx.sumTa;
         const select = document.getElementById("treatment-select");
         if (select) select.value = tx.value;
-        if (fromUi && window.__selectTreatment3D) window.__selectTreatment3D(tx.id);
+        if (fromUi) openBookingDrawer();
       }
 
       document.getElementById("year").textContent = new Date().getFullYear();
@@ -1245,98 +1277,8 @@
         return dispose;
       }
 
-      function initTreatmentsExplorer() {
-        const container = document.getElementById("treatments-3d");
-        if (!container || !webglAvailable()) return;
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
-        camera.position.set(0, 0.4, 7.4);
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        container.appendChild(renderer.domElement);
-        scene.environment = makeStudioEnv(renderer);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-        const light = new THREE.PointLight(0x99f6e4, 30, 20);
-        light.position.set(2, 3, 6);
-        scene.add(light);
-
-        const nodes = [];
-        const group = new THREE.Group();
-        scene.add(group);
-        TREATMENTS.forEach((tx, i) => {
-          const angle = (i / TREATMENTS.length) * Math.PI * 2 - Math.PI / 2;
-          const mesh = new THREE.Mesh(
-            new THREE.SphereGeometry(0.38, 48, 48),
-            physical({ color: tx.color, roughness: 0.18, metalness: 0.2, transmission: 0.22, emissive: tx.color, emissiveIntensity: 0.18 })
-          );
-          mesh.position.set(Math.cos(angle) * 2.35, Math.sin(angle) * 1.55, Math.sin(angle * 2) * 0.25);
-          mesh.userData.id = tx.id;
-          const halo = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 24), fresnelGlowMat(tx.color));
-          mesh.add(halo);
-          group.add(mesh);
-          nodes.push(mesh);
-        });
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(2.35, 0.025, 12, 80),
-          new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.25 })
-        );
-        ring.rotation.x = Math.PI / 2.4;
-        group.add(ring);
-
-        const raycaster = new THREE.Raycaster();
-        const pointer = new THREE.Vector2();
-        function pick(ev) {
-          const rect = renderer.domElement.getBoundingClientRect();
-          pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-          pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(pointer, camera);
-          const hits = raycaster.intersectObjects(nodes);
-          if (hits[0]) {
-            const id = hits[0].object.userData.id;
-            if (typeof window.selectTreatment === "function") window.selectTreatment(id, false);
-            if (typeof window.__selectTreatment3D === "function") window.__selectTreatment3D(id);
-          }
-        }
-        renderer.domElement.addEventListener("click", pick);
-
-        window.__selectTreatment3D = (id) => {
-          nodes.forEach((n) => {
-            const on = n.userData.id === id;
-            n.scale.setScalar(on ? 1.28 : 1);
-            n.material.emissiveIntensity = on ? 0.55 : 0.16;
-          });
-        };
-        window.__selectTreatment3D("diabetes");
-
-        let raf = 0;
-        function resize() {
-          const w = container.clientWidth || 320;
-          const h = container.clientHeight || 420;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setPixelRatio(capDPR());
-          renderer.setSize(w, h, false);
-        }
-        resize();
-        const ro = new ResizeObserver(resize);
-        ro.observe(container);
-        const clock = new THREE.Clock();
-        function tick() {
-          raf = requestAnimationFrame(tick);
-          if (!reduceMotion) group.rotation.y = Math.sin(clock.getElapsedTime() * 0.25) * 0.25;
-          renderer.render(scene, camera);
-        }
-        tick();
-        window.addEventListener("pagehide", () => {
-          cancelAnimationFrame(raf);
-          ro.disconnect();
-          renderer.dispose();
-        }, { once: true });
-      }
-
       try {
         initHero();
-        initTreatmentsExplorer();
       } catch (e) {
         const fallback = document.getElementById("hero-fallback");
         if (fallback) fallback.classList.add("show");
