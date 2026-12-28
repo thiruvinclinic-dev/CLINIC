@@ -12,10 +12,10 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
-function getLastModifiedIso() {
+function getLastModifiedIso(fileName = "index.html") {
   try {
-    const htmlPath = join(process.cwd(), "index.html");
-    const stats = statSync(htmlPath);
+    const filePath = join(process.cwd(), fileName);
+    const stats = statSync(filePath);
     if (stats.mtime.getUTCFullYear() >= 2026) {
       return stats.mtime.toISOString();
     }
@@ -31,13 +31,28 @@ export function GET(request) {
     ? CANONICAL_ORIGIN
     : reqUrl.origin;
 
-  const lastmod = getLastModifiedIso();
+  const homeLastmod = getLastModifiedIso("index.html");
+  const diabetesLastmod = getLastModifiedIso("diabetes.html");
+
+  const homeAlternates = [
+    { hreflang: "ta-IN", href: `${origin}/` },
+    { hreflang: "en-IN", href: `${origin}/?lang=en` },
+    { hreflang: "x-default", href: `${origin}/` },
+  ];
+
+  const diabetesAlternates = [
+    { hreflang: "ta-IN", href: `${origin}/diabetes` },
+    { hreflang: "en-IN", href: `${origin}/diabetes?lang=en` },
+    { hreflang: "x-default", href: `${origin}/diabetes` },
+  ];
 
   const entries = [
     {
       loc: `${origin}/`,
+      lastmod: homeLastmod,
       changefreq: "weekly",
       priority: "1.0",
+      alternates: homeAlternates,
       images: [
         {
           loc: `${origin}/clinic.png`,
@@ -51,8 +66,10 @@ export function GET(request) {
     },
     {
       loc: `${origin}/?lang=en`,
+      lastmod: homeLastmod,
       changefreq: "weekly",
       priority: "0.9",
+      alternates: homeAlternates,
       images: [
         {
           loc: `${origin}/clinic.png`,
@@ -60,17 +77,37 @@ export function GET(request) {
         },
       ],
     },
-  ];
-
-  const alternates = [
-    { hreflang: "ta-IN", href: `${origin}/` },
-    { hreflang: "en-IN", href: `${origin}/?lang=en` },
-    { hreflang: "x-default", href: `${origin}/` },
+    {
+      loc: `${origin}/diabetes`,
+      lastmod: diabetesLastmod,
+      changefreq: "weekly",
+      priority: "0.9",
+      alternates: diabetesAlternates,
+      images: [
+        {
+          loc: `${origin}/clinic.png`,
+          title: "Type 2 Diabetes Care, Kamuthi — Thiruvilvaa Clinic",
+        },
+      ],
+    },
+    {
+      loc: `${origin}/diabetes?lang=en`,
+      lastmod: diabetesLastmod,
+      changefreq: "weekly",
+      priority: "0.8",
+      alternates: diabetesAlternates,
+      images: [
+        {
+          loc: `${origin}/clinic.png`,
+          title: "Type 2 Diabetes Patient Guide, Kamuthi — Thiruvilvaa Clinic",
+        },
+      ],
+    },
   ];
 
   const urlNodes = entries
     .map((entry) => {
-      const altTags = alternates
+      const altTags = (entry.alternates || [])
         .map(
           (alt) =>
             `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`
@@ -87,7 +124,7 @@ export function GET(request) {
       return [
         "  <url>",
         `    <loc>${escapeXml(entry.loc)}</loc>`,
-        `    <lastmod>${escapeXml(lastmod)}</lastmod>`,
+        `    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`,
         `    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`,
         `    <priority>${escapeXml(entry.priority)}</priority>`,
         altTags,
