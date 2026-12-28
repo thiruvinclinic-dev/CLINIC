@@ -16,10 +16,13 @@ function getLastModifiedIso() {
   try {
     const htmlPath = join(process.cwd(), "index.html");
     const stats = statSync(htmlPath);
-    return stats.mtime.toISOString();
+    if (stats.mtime.getUTCFullYear() >= 2026) {
+      return stats.mtime.toISOString();
+    }
   } catch {
-    return new Date().toISOString();
+    // Fallback below when filesystem mtime is unavailable or pinned by build packing
   }
+  return new Date().toISOString();
 }
 
 export function GET(request) {
